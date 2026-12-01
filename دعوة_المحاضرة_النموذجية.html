@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دعوة حضور محاضرة نموذجية | أ. الهنوف عبدالله الشعلان</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap');
+
+  :root {
+    --primary: #1B365D;
+    --primary-dark: #0F2342;
+    --accent: #0F766E;
+    --accent-light: #14B8A6;
+    --bg: #F1F5F9;
+    --card: #FFFFFF;
+    --text: #1E293B;
+    --muted: #64748B;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Tajawal', sans-serif; }
+
+  body {
+    background: radial-gradient(circle at top right, #E2E8F0 0%, #F8FAFC 50%, #CCFBF1 100%);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px 16px;
+  }
+
+  .invite-wrapper {
+    max-width: 780px;
+    width: 100%;
+    background: var(--card);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 20px 45px rgba(27, 54, 93, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    animation: slideUp 0.5s ease-out;
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Hero Header */
+  .hero {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 55%, var(--accent) 100%);
+    color: white;
+    padding: 36px 28px 32px;
+    text-align: center;
+  }
+
+  .org-badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 6px 18px;
+    border-radius: 30px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #99F6E4;
+    margin-bottom: 16px;
+  }
+
+  .hero h1 {
+    font-size: 1.95rem;
+    font-weight: 900;
+    line-height: 1.35;
+    margin-bottom: 10px;
+    color: #FFFFFF;
+  }
+
+  .hero .subtitle {
+    font-size: 1.08rem;
+    color: #E2E8F0;
+    max-width: 580px;
+    margin: 0 auto 20px;
+    line-height: 1.6;
+  }
+
+  .course-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #FDE047;
+    color: #0F172A;
+    padding: 7px 18px;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 0.92rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+
+  /* Body Content */
+  .content {
+    padding: 30px 28px;
+  }
+
+  .welcome-text {
+    text-align: center;
+    font-size: 1.08rem;
+    line-height: 1.75;
+    color: var(--text);
+    margin-bottom: 26px;
+    padding: 0 10px;
+  }
+
+  /* Info Cards Grid */
+  .details-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+
+  .detail-card {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-right: 4px solid var(--accent);
+    border-radius: 14px;
+    padding: 14px 16px;
+    transition: 0.2s;
+  }
+  .detail-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.05);
+    border-color: var(--accent-light);
+  }
+  .detail-label {
+    font-size: 0.82rem;
+    color: var(--muted);
+    font-weight: 700;
+    margin-bottom: 4px;
+    display: block;
+  }
+  .detail-val {
+    font-size: 1.02rem;
+    font-weight: 800;
+    color: var(--primary);
+  }
+  .editable-field {
+    border-bottom: 1.5px dashed var(--accent);
+    padding: 0 4px;
+    cursor: text;
+    outline: none;
+  }
+  .editable-field:focus {
+    background: #CCFBF1;
+    border-radius: 4px;
+  }
+
+  /* Agenda / Highlights */
+  .highlights-box {
+    background: linear-gradient(to left, #F0FDFA, #F8FAFC);
+    border: 1px solid #CCFBF1;
+    border-radius: 16px;
+    padding: 20px 22px;
+    margin-bottom: 28px;
+  }
+  .highlights-box h3 {
+    color: var(--accent);
+    font-size: 1.15rem;
+    font-weight: 800;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .highlights-list {
+    list-style: none;
+    display: grid;
+    gap: 10px;
+  }
+  .highlights-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.98rem;
+    line-height: 1.55;
+  }
+  .check-icon {
+    background: var(--accent);
+    color: white;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* Single Action CTA */
+  .cta-wrap {
+    text-align: center;
+    padding-top: 4px;
+  }
+
+  .portal-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+    color: white;
+    text-decoration: none;
+    padding: 15px 32px;
+    border-radius: 14px;
+    font-size: 1.08rem;
+    font-weight: 800;
+    box-shadow: 0 10px 22px rgba(15, 118, 110, 0.28);
+    transition: all 0.25s ease;
+    cursor: pointer;
+    border: none;
+  }
+  .portal-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 28px rgba(15, 118, 110, 0.36);
+  }
+
+  .edit-hint {
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 14px;
+  }
+
+  /* Footer */
+  .invite-footer {
+    background: #F8FAFC;
+    padding: 16px 24px;
+    text-align: center;
+    border-top: 1px solid #E2E8F0;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  .tvtc-header img {
+            height: 160px;
+            object-fit: contain;
+        }
+  .invite-footer strong { color: var(--primary); }
+</style>
+</head>
+<body>
+
+<div class="invite-wrapper">
+  <!-- Header -->
+  <div class="hero">
+    <div class="tvtc-header">
+    <img src="logo.png" alt="شعار المؤسسة" onerror="this.onerror=null; this.src='logo.png';">
+    </div>
+    <div class="org-badge">الكلية التقنية للبنات بشقراء | قسم الحاسب الآلي وتقنية المعلومات</div>
+    <h1>دعوة لحضور محاضرة نموذجية تفاعلية</h1>
+    <p class="subtitle">«مهارات التواصل الاحترافي واستكشاف الأعطال في مراكز الدعم الفني»<br>محاكاة تطبيقية لإدارة تذاكر الدعم الفني (المستوى الأول والثاني)</p>
+    <div class="course-pill">🖥️ مقرر: تجميع الحاسب وتشغيله (Cisco IT Essentials)</div>
+  </div>
+
+  <!-- Body -->
+  <div class="content">
+    <p class="welcome-text">
+      يسرّني دعوتكنّ لحضور المحاضرة النموذجية التطبيقية، والتي نستعرض فيها توظيف استراتيجيات التدريس النشط والمحاكاة العملية الواقعية في بيئة الدعم الفني التقني.
+    </p>
+
+    <!-- Details Grid -->
+    <div class="details-grid">
+      <div class="detail-card">
+        <span class="detail-label">👩‍🏫 تقديم المدربة</span>
+        <span class="detail-val">أ. الهنوف عبدالله الشعلان</span>
+      </div>
+      <div class="detail-card">
+        <span class="detail-label">📅 اليوم والتاريخ</span>
+        <span class="detail-val"><span >الأربعاء  2026/12/02</span></span>
+      </div>
+      <div class="detail-card">
+        <span class="detail-label">⏰ الوقت </span>
+        <span class="detail-val"><span >الساعة 10:00 ص </span></span>
+      </div>
+      <div class="detail-card">
+        <span class="detail-label">📍 المكان</span>
+        <span class="detail-val"><span >معمل 103</span></span>
+      </div>
+    </div>
+
+    <!-- Highlights -->
+    <div class="highlights-box">
+      <h3>✨ محاور المحاضرة والتجربة التفاعلية:</h3>
+      <ul class="highlights-list">
+        <li>
+          <span class="check-icon">✓</span>
+          <span><strong>استراتيجيات التواصل والذكاء الانفعالي:</strong> التعامل الاحترافي مع أنماط العملاء وتطبيق اتفاقية مستوى الخدمة (SLA).</span>
+        </li>
+        <li>
+          <span class="check-icon">✓</span>
+          <span><strong>الاعتبارات الأخلاقية والقانونية:</strong> تراخيص البرمجيات، خصوصية البيانات، وحفظ الأدلة الجنائية الرقمية (RAM).</span>
+        </li>
+        <li>
+          <span class="check-icon">✓</span>
+          <span><strong>محاكاة حية لمركز تذاكر الدعم الفني:</strong> تشخيص عملي تفاعلي لأعطال الإقلاع والذاكرة (ID-101, ID-102, ID-103).</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Single Action CTA -->
+    <div class="cta-wrap">
+      <a href="بوابة_التفاعل_والالعاب_التدريبية.html" class="portal-btn">
+        <span>🎮 الدخول إلى بوابة الأنشطة التفاعلية</span>
+        <span>←</span>
+      </a>
+    </div>
+
+    
+  </div>
+
+  <!-- Footer -->
+  <div class="invite-footer">
+    حضوركنّ وتشريفكنّ إثراء للقاء ودعم أعتز به 🤍 | <strong>أ.الهنوف الشعلان</strong>
+  </div>
+</div>
+
+</body>
+</html>

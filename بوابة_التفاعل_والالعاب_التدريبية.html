@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بوابة التفاعل والألعاب التدريبية | مهارات التواصل والدعم الفني</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap');
+
+  :root {
+    --primary: #1B365D;
+    --primary-light: #2B528C;
+    --accent: #0F766E;
+    --accent-light: #14B8A6;
+    --amber: #D97706;
+    --danger: #DC2626;
+    --success: #16A34A;
+    --bg: #F1F5F9;
+    --card: #FFFFFF;
+    --text: #1E293B;
+    --muted: #64748B;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Tajawal', sans-serif; }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Top Navigation Bar */
+  header {
+    background: linear-gradient(135deg, var(--primary) 0%, #0F2342 100%);
+    color: white;
+    padding: 14px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .brand h1 { font-size: 1.25rem; font-weight: 800; color: #FFFFFF; }
+  .brand p { font-size: 0.85rem; color: #99F6E4; margin-top: 2px; }
+
+  /* Global Timer Widget */
+  .timer-box {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 12px;
+    padding: 6px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .timer-display {
+    font-size: 1.4rem;
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+    color: #FDE047;
+    min-width: 65px;
+    text-align: center;
+  }
+  .timer-btn {
+    background: rgba(255,255,255,0.2);
+    border: none;
+    color: white;
+    padding: 4px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 700;
+    transition: 0.2s;
+  }
+  .timer-btn:hover { background: var(--accent-light); color: #0F172A; }
+
+  /* Navigation Tabs */
+  nav {
+    background: #FFFFFF;
+    padding: 10px 20px;
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    border-bottom: 2px solid #E2E8F0;
+    justify-content: center;
+  }
+
+  .nav-btn {
+    background: #F8FAFC;
+    border: 2px solid #E2E8F0;
+    color: var(--text);
+    padding: 10px 18px;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+  }
+  .nav-btn:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .nav-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+    box-shadow: 0 4px 10px rgba(15, 118, 110, 0.3);
+  }
+  .badge-time {
+    background: rgba(0,0,0,0.12);
+    padding: 2px 7px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+  }
+
+  /* Main Container */
+  main {
+    flex: 1;
+    max-width: 1100px;
+    width: 100%;
+    margin: 24px auto;
+    padding: 0 20px;
+  }
+
+  .section { display: none; animation: fadeIn 0.35s ease; }
+  .section.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-header {
+    background: white;
+    padding: 20px 24px;
+    border-radius: 16px;
+    border-right: 6px solid var(--accent);
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .section-header h2 { font-size: 1.4rem; color: var(--primary); font-weight: 800; }
+  .section-header p { color: var(--muted); font-size: 0.95rem; margin-top: 4px; }
+  .strategy-tag {
+    background: #CCFBF1;
+    color: var(--accent);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: 800;
+    font-size: 0.85rem;
+  }
+
+  /* Cards & Grids */
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
+
+  .card {
+    background: white;
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    border: 1px solid #E2E8F0;
+    transition: 0.25s;
+  }
+
+  /* Stage 1: Icebreaker */
+  .chat-bubble {
+    background: #FEF2F2;
+    border: 1px solid #FECACA;
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 12px;
+    position: relative;
+  }
+  .chat-bubble.tech {
+    background: #FFFBEB;
+    border-color: #FDE68A;
+  }
+  .chat-role { font-weight: 800; font-size: 0.9rem; margin-bottom: 6px; display: block; }
+  .reveal-box {
+    display: none;
+    background: #F0FDF4;
+    border: 2px solid #86EFAC;
+    border-radius: 14px;
+    padding: 18px;
+    margin-top: 16px;
+  }
+  .reveal-box.show { display: block; animation: fadeIn 0.3s ease; }
+
+  .action-btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .action-btn:hover { background: var(--primary-light); transform: scale(1.02); }
+  .action-btn.teal { background: var(--accent); }
+  .action-btn.teal:hover { background: #0D9488; }
+
+  /* Stage 2: Flip Cards for Client Types */
+  .flip-card {
+    background: transparent;
+    height: 240px;
+    perspective: 1000px;
+    cursor: pointer;
+  }
+  .flip-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+  }
+  .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+  .flip-front, .flip-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 16px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+  }
+  .flip-front {
+    background: white;
+    border: 2px solid #CBD5E1;
+  }
+  .flip-front .emoji { font-size: 3rem; margin-bottom: 10px; }
+  .flip-front h3 { font-size: 1.2rem; color: var(--primary); margin-bottom: 6px; }
+  .flip-back {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+    color: white;
+    transform: rotateY(180deg);
+    text-align: right;
+    align-items: flex-start;
+  }
+  .flip-back h4 { color: #FDE047; margin-bottom: 8px; font-size: 1.05rem; }
+  .flip-back ul { padding-right: 18px; font-size: 0.92rem; line-height: 1.6; }
+
+  /* Stage 3: Legal Voting Game */
+  .case-card {
+    background: white;
+    border-radius: 16px;
+    padding: 22px;
+    margin-bottom: 18px;
+    border: 1px solid #CBD5E1;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+  }
+  .case-q { font-size: 1.15rem; font-weight: 700; color: var(--primary); margin-bottom: 14px; }
+  .vote-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn-legal { background: #DCFCE7; color: #166534; border: 2px solid #86EFAC; padding: 10px 20px; border-radius: 10px; font-weight: 800; cursor: pointer; font-size: 1rem; }
+  .btn-illegal { background: #FEE2E2; color: #991B1B; border: 2px solid #FCA5A5; padding: 10px 20px; border-radius: 10px; font-weight: 800; cursor: pointer; font-size: 1rem; }
+  .btn-legal:hover { background: #BBF7D0; }
+  .btn-illegal:hover { background: #FECACA; }
+  .case-feedback {
+    display: none;
+    margin-top: 14px;
+    padding: 14px;
+    border-radius: 10px;
+    font-size: 0.98rem;
+    line-height: 1.6;
+  }
+  .case-feedback.correct { display: block; background: #F0FDF4; border-right: 5px solid #16A34A; color: #14532D; }
+  .case-feedback.wrong { display: block; background: #FEF2F2; border-right: 5px solid #DC2626; color: #7F1D1D; }
+
+  /* Stage 4: Ticket Simulation */
+  .ticket-tabs { display: flex; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
+  .t-tab {
+    flex: 1;
+    min-width: 220px;
+    background: white;
+    border: 2px solid #CBD5E1;
+    padding: 14px;
+    border-radius: 12px;
+    cursor: pointer;
+    text-align: right;
+    transition: 0.2s;
+  }
+  .t-tab.active { border-color: var(--primary); background: #EFF6FF; }
+  .t-id { background: var(--primary); color: white; padding: 3px 10px; border-radius: 6px; font-weight: 800; font-size: 0.85rem; display: inline-block; margin-bottom: 6px; }
+  .ticket-panel { display: none; background: white; border-radius: 16px; padding: 24px; border: 1px solid #CBD5E1; }
+  .ticket-panel.active { display: block; animation: fadeIn 0.3s ease; }
+
+  .step-box {
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 16px;
+    background: #F8FAFC;
+  }
+  .step-box h4 { color: var(--accent); margin-bottom: 10px; font-size: 1.05rem; }
+  .prio-options { display: flex; gap: 10px; flex-wrap: wrap; }
+  .prio-btn {
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: 1px solid #94A3B8;
+    background: white;
+    cursor: pointer;
+    font-weight: 700;
+  }
+  .prio-btn.selected-ok { background: #16A34A; color: white; border-color: #16A34A; }
+  .prio-btn.selected-no { background: #DC2626; color: white; border-color: #DC2626; }
+
+  .hidden-detail { display: none; margin-top: 12px; padding: 14px; background: white; border-radius: 10px; border-right: 4px solid var(--primary); }
+  .hidden-detail.show { display: block; }
+  .hidden-detail ul { padding-right: 20px; line-height: 1.7; }
+
+  /* Stage 5: Exit Ticket */
+  .quiz-option {
+    display: block;
+    width: 100%;
+    text-align: right;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+    border: 2px solid #E2E8F0;
+    border-radius: 10px;
+    background: #F8FAFC;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .quiz-option:hover { border-color: var(--accent); background: #F0FDFA; }
+  .quiz-option.right { background: #DCFCE7; border-color: #16A34A; color: #14532D; }
+  .quiz-option.wrong { background: #FEE2E2; border-color: #DC2626; color: #7F1D1D; }
+
+  footer {
+    text-align: center;
+    padding: 14px;
+    color: var(--muted);
+    font-size: 0.85rem;
+    background: white;
+    border-top: 1px solid #E2E8F0;
+    margin-top: 30px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <h1>🖥️ بوابة الأنشطة التفاعلية والمحاكاة العملية</h1>
+    <p>مقرر تجميع الحاسب وتشغيله (الوحدة 13) | إعداد وتنفيذ: أ. الهنوف عبدالله الشعلان</p>
+  </div>
+  <div class="timer-box">
+    <span>⏱️ مؤقت النشاط:</span>
+    <span class="timer-display" id="timer">05:00</span>
+    <button class="timer-btn" onclick="setTimer(3)">3 د</button>
+    <button class="timer-btn" onclick="setTimer(5)">5 د</button>
+    <button class="timer-btn" onclick="setTimer(15)">15 د</button>
+    <button class="timer-btn" id="toggleBtn" onclick="toggleTimer()">ابدأ</button>
+    <button class="timer-btn" onclick="resetTimer()">إعادة</button>
+  </div>
+</header>
+
+<nav>
+  <button class="nav-btn active" onclick="showSection('s1', this, 5)">
+    <span>1️⃣ التهيئة وكسر الجمود</span>
+    <span class="badge-time">5 د</span>
+  </button>
+  <button class="nav-btn" onclick="showSection('s2', this, 10)">
+    <span>2️⃣ بطاقات أنماط العملاء</span>
+    <span class="badge-time">10 د</span>
+  </button>
+  <button class="nav-btn" onclick="showSection('s3', this, 8)">
+    <span>3️⃣ التصويت القانوني</span>
+    <span class="badge-time">8 د</span>
+  </button>
+  <button class="nav-btn" onclick="showSection('s4', this, 15)">
+    <span>4️⃣ محاكاة تذاكر الأعطال</span>
+    <span class="badge-time">15 د</span>
+  </button>
+  <button class="nav-btn" onclick="showSection('s5', this, 5)">
+    <span>5️⃣ تذكرة الخروج</span>
+    <span class="badge-time">5 د</span>
+  </button>
+</nav>
+
+<main>
+
+  <!-- SECTION 1: ICEBREAKER -->
+  <section id="s1" class="section active">
+    <div class="section-header">
+      <div>
+        <h2>المرحلة 1: اكتشف الخطأ في مكالمة الدعم الفني</h2>
+        <p>اقرئي الحوار التالي مع المتدربات، واطرحي سؤال العصف الذهني قبل كشف التحليل الاحترافي.</p>
+      </div>
+      <span class="strategy-tag">الاستراتيجية: التعلم القائم على المشكلة + العصف الذهني</span>
+    </div>
+
+    <div class="card">
+      <div class="chat-bubble">
+        <span class="chat-role" style="color:#DC2626;">📞 العميل (متوتر ومستعجل):</span>
+        «لو سمحت جهازي فجأة طفى ولا عاد يشتغل، وعندي عرض مهم بعد ربع ساعة! أنا متأكد إنكم أمس يوم سويتوا تحديث خربتوه!»
+      </div>
+      <div class="chat-bubble tech">
+        <span class="chat-role" style="color:#B45309;">🎧 الفني (بأسلوب غير احترافي):</span>
+        «لحظة لحظة لا ترفع صوتك! التحديث ماله دخل، أكيد أنت فصلت السلك بالغلط أو ضغطت شيء. خلك معي على الخط بكلم زميلي وأرجع لك...» (ووضعه على الانتظار فجأة!).
+      </div>
+
+      <div style="margin-top: 18px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+        <button class="action-btn teal" onclick="document.getElementById('s1-ans').classList.toggle('show')">
+          💡 إظهار / إخفاء تحليل الأخطاء والبديل الاحترافي
+        </button>
+        
+      </div>
+
+      <div id="s1-ans" class="reveal-box">
+        <h3 style="color:#166534; margin-bottom:10px;">✅ التحليل المهني (4 أخطاء قاتلة في الدعم الفني):</h3>
+        <ul style="padding-right: 20px; line-height: 1.8;">
+          <li><strong>1. فقدان السيطرة على العواطف والمقاطعة:</strong> لم ينصت للعميل وقاطعه بأسلوب دفاعي متوتر.</li>
+          <li><strong>2. إلقاء اللوم على العميل:</strong> اتهامه بفصل السلك يزيد من غضبه ويُفقد الثقة.</li>
+          <li><strong>3. عدم التعريف بالنفس أو إظهار التعاطف:</strong> غاب الترحيب الاحترافي وتطمين العميل.</li>
+          <li><strong>4. مخالفة بروتوكول الانتظار (Hold):</strong> وضعه على الانتظار دون استئذان أو توضيح السبب.</li>
+        </ul>
+        <p style="margin-top:10px; font-weight:700; color:#0F766E;">💬 الرد الاحترافي المقترح: «أهلاً بك أستاذ/ة، معك (الاسم) من الدعم الفني. أتفهم تماماً استعجالك لعرضك القادم، وسأساعدك حالاً في فحص الجهاز خطوة بخطوة. هل تسمح لي بطرح سؤالين سريعين؟»</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: CLIENT TYPES (COLLABORATIVE FLIP CARDS) -->
+  <section id="s2" class="section">
+    <div class="section-header">
+      <div>
+        <h2>المرحلة 2: تحدي المجموعات – التعامل مع أنماط العملاء</h2>
+        <p>وزعي البطاقات على 3 مجموعات لمدة 3 دقائق، ثم اضغطي على كل بطاقة لكشف القاعدة الذهبية.</p>
+      </div>
+      <span class="strategy-tag">الاستراتيجية: التعلم التعاوني + البطاقات التفاعلية</span>
+    </div>
+
+    <div class="grid-3">
+      <!-- Card 1 -->
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="emoji">😡</div>
+            <h3>المجموعة (1): العميل الغاضب</h3>
+            <p style="color:var(--muted); font-size:0.9rem;">ينتقد الخدمة ويرفع صوته بسبب توقف عمله</p>
+            <span style="margin-top:14px; color:var(--accent); font-weight:700; font-size:0.85rem;">👆 اضغطي لكشف الحل</span>
+          </div>
+          <div class="flip-back">
+            <h4>🛡️ القاعدة الذهبية للعميل الغاضب:</h4>
+            <ul>
+              <li><strong>الإنصات الكامل:</strong> دعيه يفرغ غضبه دون مقاطعة.</li>
+              <li><strong>عدم أخذ الأمر بشكل شخصي:</strong> غضبه موجه للمشكلة لا لكِ.</li>
+              <li><strong>التعاطف والتركيز:</strong> اعتذري عن الإزعاج وركزي فوراً على الحل العملي.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="emoji">😕</div>
+            <h3>المجموعة (2): العميل قليل الخبرة</h3>
+            <p style="color:var(--muted); font-size:0.9rem;">لا يعرف المصطلحات التقنية ويخشى لمس الجهاز</p>
+            <span style="margin-top:14px; color:var(--accent); font-weight:700; font-size:0.85rem;">👆 اضغطي لكشف الحل</span>
+          </div>
+          <div class="flip-back">
+            <h4>🌱 القاعدة الذهبية لقليل الخبرة:</h4>
+            <ul>
+              <li><strong>تجنب المصطلحات المعقدة:</strong> استخدمي لغة بسيطة وواضحة.</li>
+              <li><strong>التوجيه خطوة بخطوة:</strong> أعطيه أمراً واحداً في كل مرة وتأكدي من تنفيذه.</li>
+              <li><strong>التشجيع والصبر:</strong> أشعريه بالثقة وتجنبي التذمر من بطئه.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="emoji">🗣️</div>
+            <h3>المجموعة (3): العميل كثير الكلام</h3>
+            <p style="color:var(--muted); font-size:0.9rem;">يخرج عن موضوع العطل ويحكي قصصاً جانبية</p>
+            <span style="margin-top:14px; color:var(--accent); font-weight:700; font-size:0.85rem;">👆 اضغطي لكشف الحل</span>
+          </div>
+          <div class="flip-back">
+            <h4>⏱️ القاعدة الذهبية لكثير الكلام (SLA):</h4>
+            <ul>
+              <li><strong>الإمساك بزمام الحوار بلباقة:</strong> استغلي وقفة تنفسه لإعادة توجيه الحديث.</li>
+              <li><strong>الأسئلة المغلقة:</strong> اسألي أسئلة إجابتها (نعم/لا) أو محددة جداً.</li>
+              <li><strong>الالتزام بالوقت:</strong> تذكري معايير SLA لخدمة بقية العملاء.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: LEGAL & ETHICAL VOTING -->
+  <section id="s3" class="section">
+    <div class="section-header">
+      <div>
+        <h2>المرحلة 3: محكمة تقنية المعلومات (تصويت فوري)</h2>
+        <p>اطلبي من المتدربات التصويت (نظامي ✅ أم مخالفة ❌) على المواقف التالية ثم اضغطي للتحقق.</p>
+      </div>
+      <span class="strategy-tag">الاستراتيجية: دراسة الحالة المصغرة + التصويت النشط</span>
+    </div>
+
+    <!-- Case 1 -->
+    <div class="case-card">
+      <div class="case-q">الموقف 1: اشترت شركة رخصة برنامج (ترخيص شخصي - Personal License)، فقام الفني بتثبيته على 4 أجهزة في قسم المحاسبة توفيراً للميزانية.</div>
+      <div class="vote-btns">
+        <button class="btn-legal" onclick="vote(1, false)">✅ إجراء نظامي</button>
+        <button class="btn-illegal" onclick="vote(1, true)">❌ مخالفة قانونية</button>
+      </div>
+      <div id="fb-1" class="case-feedback"></div>
+    </div>
+
+    <!-- Case 2 -->
+    <div class="case-card">
+      <div class="case-q">الموقف 2: أثناء صيانة جهاز حاسب لعميل، لاحظ الفني مجلد صور عائلي على سطح المكتب فقام بنسخه للاحتفاظ به، أو تصفح رسائل بريده المفتوحة.</div>
+      <div class="vote-btns">
+        <button class="btn-legal" onclick="vote(2, false)">✅ إجراء نظامي</button>
+        <button class="btn-illegal" onclick="vote(2, true)">❌ مخالفة أخلاقية وقانونية</button>
+      </div>
+      <div id="fb-2" class="case-feedback"></div>
+    </div>
+
+    <!-- Case 3 -->
+    <div class="case-card">
+      <div class="case-q">الموقف 3: اشتبه الفني بوجود جريمة إلكترونية على جهاز يعمل حالياً، فترك الجهاز قيد التشغيل لحفظ البيانات المؤقتة (RAM) وبدأ بتوثيق سلسلة إجراءات التحفظ (Chain of Custody).</div>
+      <div class="vote-btns">
+        <button class="btn-legal" onclick="vote(3, true)">✅ إجراء نظامي واحترافي</button>
+        <button class="btn-illegal" onclick="vote(3, false)">❌ مخالفة</button>
+      </div>
+      <div id="fb-3" class="case-feedback"></div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: PRACTICAL TICKET SIMULATION -->
+  <section id="s4" class="section">
+    <div class="section-header">
+      <div>
+        <h2>المرحلة 4: المحاكاة العملية – مركز تذاكر الدعم الفني</h2>
+        <p>تطبيق عملي على التذاكر الثلاث (ID-101, ID-102, ID-103): تحديد الأولوية، أسئلة المستوى الأول، وحلول المستوى الثاني.</p>
+      </div>
+      <span class="strategy-tag">الاستراتيجية: لعب الأدوار + المحاكاة العملية</span>
+    </div>
+
+    <div class="ticket-tabs">
+      <div class="t-tab active" onclick="selectTicket('t101', this)">
+        <span class="t-id">ID-101</span>
+        <h4>فشل قراءة القرص الصلب عند الإقلاع</h4>
+        <small style="color:var(--muted);">Boot Device Not Found</small>
+      </div>
+      <div class="t-tab" onclick="selectTicket('t102', this)">
+        <span class="t-id">ID-102</span>
+        <h4>فقدان وقت وتاريخ النظام بانتظام</h4>
+        <small style="color:var(--muted);">CMOS Date/Time Reset</small>
+      </div>
+      <div class="t-tab" onclick="selectTicket('t103', this)">
+        <span class="t-id">ID-103</span>
+        <h4>شاشة سوداء مع صفير متكرر عند التشغيل</h4>
+        <small style="color:var(--muted);">POST Beep Codes</small>
+      </div>
+    </div>
+
+    <!-- Ticket 101 -->
+    <div id="t101" class="ticket-panel active">
+      <h3 style="color:var(--primary); margin-bottom:8px;">🎫 تذكرة رقم ID-101: فشل قراءة القرص الصلب عند الإقلاع</h3>
+      <p style="background:#F1F5F9; padding:12px; border-radius:10px;"><strong>بلاغ العميل:</strong> «عند تشغيل الجهاز تظهر لي شاشة سوداء مكتوب عليها (Boot Device Not Found - No Bootable Device) ولا يدخل على الويندوز!»</p>
+
+      <div class="step-box">
+        <h4>1️⃣ الخطوة الأولى: حددي مستوى أولوية التذكرة مع المتدربات:</h4>
+        <div class="prio-options">
+          <button class="prio-btn" onclick="checkPrio(this, false)">الأولوية 1 (تعطل شامل للمنشأة)</button>
+          <button class="prio-btn" onclick="checkPrio(this, true)">الأولوية 2 (عاجل - عطل أجهزة/برامج)</button>
+          <button class="prio-btn" onclick="checkPrio(this, false)">الأولوية 3 (تحسين وإضافة ميزات)</button>
+        </div>
+      </div>
+
+      <div class="step-box">
+        <h4>2️⃣ دور فني المستوى الأول (Tier 1) – التواصل وجمع المعلومات:</h4>
+        <button class="action-btn" onclick="document.getElementById('t101-tier1').classList.toggle('show')">🗣️ عرض أسئلة المستوى الأول للعميل</button>
+        <div id="t101-tier1" class="hidden-detail">
+          <ul>
+            <li>هل يوجد فلاش ميموري (USB) أو قرص خارجي موصل بالجهاز حالياً؟ (حل بسيط قد يحله Tier 1 مباشرة).</li>
+            <li>هل تعرض الجهاز لصدمة أو سقوط أو تم فتح الصندوق مؤخراً؟</li>
+            <li>هل تسمع صوت طقطقة متكررة صادرة من القرص الصلب؟</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step-box">
+        <h4>3️⃣ دور فني المستوى الثاني (Tier 2) – التشخيص والإجراءات التقنية:</h4>
+        <button class="action-btn teal" onclick="document.getElementById('t101-tier2').classList.toggle('show')">🛠️ عرض خطوات الإصلاح للمستوى الثاني</button>
+        <div id="t101-tier2" class="hidden-detail">
+          <ul>
+            <li>الدخول إلى إعدادات <strong>BIOS / UEFI</strong> والتحقق من ظهور القرص الصلب وترتيب الإقلاع (Boot Order).</li>
+            <li>فحص وتثبيت كابلات الطاقة والبيانات (SATA Power & Data) أو منفذ M.2.</li>
+            <li>استخدام وسائط إصلاح النظام لفحص قطاع الإقلاع (Bootrec) أو استبدال القرص التالف بعد أخذ نسخة احتياطية إن أمكن.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ticket 102 -->
+    <div id="t102" class="ticket-panel">
+      <h3 style="color:var(--primary); margin-bottom:8px;">🎫 تذكرة رقم ID-102: فقدان وقت وتاريخ النظام بانتظام</h3>
+      <p style="background:#F1F5F9; padding:12px; border-radius:10px;"><strong>بلاغ العميل:</strong> «كل صباح عندما أشغل جهازي أجد التاريخ رجع لسنة قديمة، والمتصفح يرفض فتح المواقع ويعطيني تحذير أمان!»</p>
+
+      <div class="step-box">
+        <h4>1️⃣ الخطوة الأولى: حددي مستوى أولوية التذكرة مع المتدربات:</h4>
+        <div class="prio-options">
+          <button class="prio-btn" onclick="checkPrio(this, false)">الأولوية 1 (تعطل شامل للمنشأة)</button>
+          <button class="prio-btn" onclick="checkPrio(this, true)">الأولوية 2 (عاجل - عطل أجهزة)</button>
+          <button class="prio-btn" onclick="checkPrio(this, false)">الأولوية 3 (تحسين وإضافة ميزات)</button>
+        </div>
+      </div>
+
+      <div class="step-box">
+        <h4>2️⃣ دور فني المستوى الأول (Tier 1) – التواصل وجمع المعلومات:</h4>
+        <button class="action-btn" onclick="document.getElementById('t102-tier1').classList.toggle('show')">🗣️ عرض أسئلة المستوى الأول للعميل</button>
+        <div id="t102-tier1" class="hidden-detail">
+          <ul>
+            <li>هل المشكلة تتكرر فقط بعد فصل سلك الكهرباء عن الجهاز أم مع كل إعادة تشغيل؟</li>
+            <li>هل تظهر رسالة (CMOS Checksum Error) أو يطلب الضغط على F1 عند التشغيل؟</li>
+            <li>ما عمر الجهاز التقريبي؟ وهل سبق تغيير بطارية اللوحة الأم؟</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step-box">
+        <h4>3️⃣ دور فني المستوى الثاني (Tier 2) – التشخيص والإجراءات التقنية:</h4>
+        <button class="action-btn teal" onclick="document.getElementById('t102-tier2').classList.toggle('show')">🛠️ عرض خطوات الإصلاح للمستوى الثاني</button>
+        <div id="t102-tier2" class="hidden-detail">
+          <ul>
+            <li>تشخيص تلف أو نفاذ <strong>بطارية اللوحة الأم (CMOS Battery - CR2032)</strong> المسؤولة عن حفظ إعدادات BIOS والساعة.</li>
+            <li>إيقاف الجهاز، فصل الطاقة، والالتزام بإجراءات الحماية من الكهرباء الساكنة (ESD).</li>
+            <li>استبدال البطارية بأخرى جديدة، ثم ضبط الوقت والتاريخ في الـ BIOS وحفظ الإعدادات (Save & Exit).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ticket 103 -->
+    <div id="t103" class="ticket-panel">
+      <h3 style="color:var(--primary); margin-bottom:8px;">🎫 تذكرة رقم ID-103: شاشة سوداء مع صفير متكرر عند التشغيل</h3>
+      <p style="background:#F1F5F9; padding:12px; border-radius:10px;"><strong>بلاغ العميل:</strong> «أضغط زر التشغيل، المراوح تدور لكن الشاشة سوداء تماماً، والجهاز يصدر صوت صفير متكرر (طوط.. طوط.. طوط)!»</p>
+
+      <div class="step-box">
+        <h4>1️⃣ الخطوة الأولى: حددي مستوى أولوية التذكرة مع المتدربات:</h4>
+        <div class="prio-options">
+          <button class="prio-btn" onclick="checkPrio(this, false)">الأولوية 1 (تعطل شامل للمنشأة)</button>
+          <button class="prio-btn" onclick="checkPrio(this, true)">الأولوية 2 (عاجل - عطل أجهزة)</button>
+          <button class="prio-btn" onclick="checkPrio(this, false)">الأولوية 3 (تحسين وإضافة ميزات)</button>
+        </div>
+      </div>
+
+      <div class="step-box">
+        <h4>2️⃣ دور فني المستوى الأول (Tier 1) – التواصل وجمع المعلومات:</h4>
+        <button class="action-btn" onclick="document.getElementById('t103-tier1').classList.toggle('show')">🗣️ عرض أسئلة المستوى الأول للعميل</button>
+        <div id="t103-tier1" class="hidden-detail">
+          <ul>
+            <li>كم عدد الصفرات بالتحديد؟ وهل هي متساوية أم طويلة وقصيرة؟</li>
+            <li>هل لمبة الشاشة مضيئة وموصلة بالكهرباء بشكل سليم؟</li>
+            <li>هل تم نقل الجهاز من مكانه أو تنظيفه من الداخل قبل ظهور المشكلة؟</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step-box">
+        <h4>3️⃣ دور فني المستوى الثاني (Tier 2) – التشخيص والإجراءات التقنية:</h4>
+        <button class="action-btn teal" onclick="document.getElementById('t103-tier2').classList.toggle('show')">🛠️ عرض خطوات الإصلاح للمستوى الثاني</button>
+        <div id="t103-tier2" class="hidden-detail">
+          <ul>
+            <li>مطابقة نغمة الصفير مع جدول رموز الفحص الذاتي <strong>(POST Beep Codes)</strong> للوحة الأم (تشير غالباً إلى ذاكرة RAM أو بطاقة الرسوميات).</li>
+            <li>فصل الطاقة وتفريغ الشحنات، ثم فك شرائح الذاكرة (RAM)، تنظيف الشقوق، وإعادة تثبيتها بإحكام.</li>
+            <li>اختبار تشغيل الجهاز بشريحة ذاكرة واحدة في كل مرة لتحديد الشريحة أو المنفذ المعطل.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: EXIT TICKET -->
+  <section id="s5" class="section">
+    <div class="section-header">
+      <div>
+        <h2>المرحلة 5: تذكرة الخروج الختامية (تقييم تحقق الأهداف)</h2>
+        <p>سؤال ختامي سريع للمتدربات في آخر 3 دقائق لتثبيت المفاهيم الأساسية للدرس.</p>
+      </div>
+      <span class="strategy-tag">الاستراتيجية: التقويم الختامي (Exit Ticket)</span>
+    </div>
+
+    <div class="card">
+      <h3 style="color:var(--primary); margin-bottom:14px;">📝 السيناريو الختامي:</h3>
+      <p style="font-size:1.1rem; line-height:1.7; background:#FEF3C7; padding:16px; border-radius:12px; margin-bottom:18px;">
+        «وردتك مكالمة تفيد بتعطل الشبكة بالكامل وتوقف جميع أجهزة الحاسب في الشركة عن العمل. ما التصنيف الصحيح للأولوية، ومن الجهة المسؤولة عن معالجة العطل المتقدم؟»
+      </p>
+
+      <button class="quiz-option" onclick="checkQuiz(this, true)">أ) الأولوية 1 (عاجل جداً - تعطل شامل) ← التصعيد لفني المستوى الثاني (Tier 2)</button>
+      <button class="quiz-option" onclick="checkQuiz(this, false)">ب) الأولوية 2 (عاجل - شبكة) ← يحله فني المستوى الأول (Tier 1) بالهاتف فقط</button>
+      <button class="quiz-option" onclick="checkQuiz(this, false)">ج) الأولوية 3 (هام - تحسين) ← يؤجل للأسبوع القادم حسب SLA</button>
+
+      <div id="quiz-res" style="margin-top:14px; font-weight:800; font-size:1.05rem;"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  بوابة التفاعل التدريبي | أ. الهنوف عبدالله الشعلان – الكلية التقنية للبنات بشقراء
+</footer>
+
+<script>
+  // Navigation & Auto-Timer Setup
+  function showSection(id, btn, defaultMinutes) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    setTimer(defaultMinutes);
+  }
+
+  // Timer Logic
+  let totalSeconds = 300;
+  let initialSeconds = 300;
+  let timerInterval = null;
+
+  function updateTimerDisplay() {
+    const mins = Math.floor(totalSeconds / 60).toString().padStart(2, '0');
+    const secs = (totalSeconds % 60).toString().padStart(2, '0');
+    const el = document.getElementById('timer');
+    el.textContent = `${mins}:${secs}`;
+    el.style.color = totalSeconds <= 30 ? '#FCA5A5' : '#FDE047';
+  }
+
+  function setTimer(mins) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+    document.getElementById('toggleBtn').textContent = 'ابدأ';
+    initialSeconds = mins * 60;
+    totalSeconds = initialSeconds;
+    updateTimerDisplay();
+  }
+
+  function toggleTimer() {
+    const btn = document.getElementById('toggleBtn');
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      btn.textContent = 'استئناف';
+    } else {
+      btn.textContent = 'إيقاف';
+      timerInterval = setInterval(() => {
+        if (totalSeconds > 0) {
+          totalSeconds--;
+          updateTimerDisplay();
+        } else {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          btn.textContent = 'انتهى!';
+        }
+      }, 1000);
+    }
+  }
+
+  function resetTimer() {
+    setTimer(initialSeconds / 60);
+  }
+
+  // Legal Voting Logic
+  const feedbacks = {
+    1: "التعليل: الترخيص الشخصي (Personal License) يسمح بتشغيل البرنامج على جهاز واحد فقط. تثبيته على عدة أجهزة يتطلب ترخيصاً مؤسسياً (Enterprise).",
+    2: "التعليل: من أهم المبادئ الأخلاقية والقانونية احترام خصوصية العملاء وعدم الوصول لحساباتهم أو ملفاتهم الشخصية دون إذن صريح.",
+    3: "التعليل: ممتاز! البيانات في ذاكرة RAM هي بيانات مؤقتة (Volatile) تُفقد فور إيقاف التشغيل، لذا يُمنع فصل الكهرباء ويُوثق الدليل في سلسلة التحفظ."
+  };
+
+  function vote(caseNum, isCorrectChoice) {
+    const fb = document.getElementById(`fb-${caseNum}`);
+    fb.className = 'case-feedback ' + (isCorrectChoice ? 'correct' : 'wrong');
+    fb.innerHTML = (isCorrectChoice ? '<strong>🎉 إجابة صحيحة! </strong>' : '<strong>⚠️ راجعي الإجابة: </strong>') + feedbacks[caseNum];
+  }
+
+  // Ticket Tabs
+  function selectTicket(tid, tabEl) {
+    document.querySelectorAll('.ticket-panel').forEach(p => p.classList.remove('active'));
+    document.getElementById(tid).classList.add('active');
+    document.querySelectorAll('.t-tab').forEach(t => t.classList.remove('active'));
+    tabEl.classList.add('active');
+  }
+
+  // Priority Check
+  function checkPrio(btn, isCorrect) {
+    const siblings = btn.parentElement.querySelectorAll('.prio-btn');
+    siblings.forEach(s => s.classList.remove('selected-ok', 'selected-no'));
+    btn.classList.add(isCorrect ? 'selected-ok' : 'selected-no');
+  }
+
+  // Exit Quiz
+  function checkQuiz(btn, isRight) {
+    document.querySelectorAll('.quiz-option').forEach(o => o.classList.remove('right', 'wrong'));
+    btn.classList.add(isRight ? 'right' : 'wrong');
+    const res = document.getElementById('quiz-res');
+    res.style.color = isRight ? '#16A34A' : '#DC2626';
+    res.textContent = isRight
+      ? '🌟 أحسنتِ! توقف جميع أجهزة المنشأة يصنف أولوية 1 (تعطل شامل) ويتطلب تصعيداً فورياً للمستوى الثاني.'
+      : '❌ حاولي مرة أخرى: لاحظي أن جميع أجهزة الشركة توقفت عن العمل بالكامل.';
+  }
+</script>
+</body>
+</html>
